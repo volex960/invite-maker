@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دعوة مناسبة — اعمل دعوة فرحك وابعتاها في دقيقة</title>
+<meta name="description" content="اعمل دعوة مناسبة جاهزة للفرح أو الخطوبة أو عيد الميلاد: اكتب التفاصيل، اختار الشكل، ابعت الدعوة على واتساب، وتابع مين جاي ومين مش جاي.">
+<style>
+:root{--ink:#171310;--ink2:#3f3a35;--muted:#7c746c;--line:#e8dfd3;--bg:#fbf7f1;--card:#fff;--accent:#9a3412;--accent2:#7c2d12;--radius:18px}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Cairo","Tajawal",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+header.top{background:#fff;border-bottom:1px solid var(--line)}
+.top .in{max-width:940px;margin:auto;padding:.85rem 1rem;display:flex;align-items:center;gap:.6rem;font-weight:800}
+.top i{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--accent);color:#fff;font-style:normal}
+main{max-width:940px;margin:auto;padding:1.2rem 1rem 3rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem;margin-bottom:1rem}
+h1{font-size:1.32rem;margin:.2rem 0 .4rem}
+p.sub{color:var(--muted);margin:0 0 1rem;font-size:.92rem}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}
+label.f span{display:block;font-size:.8rem;font-weight:700;margin-bottom:.25rem;color:var(--ink2)}
+input,select,textarea{width:100%;padding:.6rem .75rem;border:1.5px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
+textarea{resize:vertical;min-height:64px}
+.btn{border:1.5px solid transparent;background:var(--accent);color:#fff;border-radius:999px;padding:.62rem 1.15rem;font:inherit;font-weight:700;cursor:pointer}
+.btn:hover{background:var(--accent2)}
+.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn.sm{padding:.42rem .85rem;font-size:.85rem}
+.themes{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.2rem}
+.theme-chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:.35rem .8rem;font:inherit;font-size:.85rem;cursor:pointer;display:flex;align-items:center;gap:.4rem}
+.theme-chip b{width:14px;height:14px;border-radius:50%;display:inline-block}
+.theme-chip[aria-pressed="true"]{border-color:var(--accent);font-weight:800}
+
+/* الدعوة نفسها */
+#invite{--c1:#b8860b;--c2:#fdf6e3;--c3:#6b4f0d;
+  position:relative;overflow:hidden;border-radius:22px;border:1px solid #e7d9b6;
+  background:linear-gradient(160deg,var(--c2),#fff 70%);padding:2rem 1.4rem;text-align:center}
+#invite[data-theme="green"]{--c1:#0f5132;--c2:#eef7f1;--c3:#0b3d26;border-color:#c9e3d3}
+#invite[data-theme="rose"]{--c1:#9d174d;--c2:#fdf2f8;--c3:#7d123c;border-color:#f3d0e0}
+#invite[data-theme="night"]{--c1:#1e293b;--c2:#eef2f7;--c3:#0f172a;border-color:#cdd6e2}
+#invite .orn{font-size:1.6rem;color:var(--c1);letter-spacing:.3em;margin-bottom:.2rem}
+#invite .kicker{font-size:.8rem;letter-spacing:.28em;color:var(--c1);font-weight:800;margin-bottom:.6rem}
+#invite h2{font-size:1.6rem;margin:.1rem 0 .5rem;color:var(--c3);line-height:1.5}
+#invite .rule{width:70px;height:2px;background:var(--c1);opacity:.55;margin:.7rem auto}
+#invite .when{font-weight:800;color:var(--c3);font-size:1.02rem}
+#invite .where{margin-top:.5rem;color:var(--ink2);font-size:.95rem}
+#invite .addr{color:var(--muted);font-size:.86rem}
+#invite .note{margin-top:.9rem;font-size:.9rem;color:var(--ink2);background:#ffffffb0;border:1px dashed var(--c1);border-radius:12px;padding:.6rem .8rem;display:inline-block}
+#invite .cd{margin-top:1rem;display:inline-flex;gap:.5rem;align-items:baseline;background:var(--c1);color:#fff;border-radius:999px;padding:.45rem 1rem;font-weight:800}
+#invite .cd small{font-weight:600;opacity:.9}
+#invite .cd.past{background:#6b7280}
+#invite .hidden{display:none}
+.actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin:.8rem 0}
+.stat div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.7rem;text-align:center}
+.stat b{display:block;font-size:1.15rem}
+.stat span{font-size:.78rem;color:var(--muted)}
+.rsvp-row{display:grid;grid-template-columns:1fr 130px 90px 40px;gap:.5rem;align-items:center;margin-bottom:.5rem}
+.rsvp-row button{border:1px solid var(--line);background:#fff;border-radius:10px;height:38px;cursor:pointer;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{padding:.5rem .3rem;border-bottom:1px solid var(--line);text-align:right}
+th{font-size:.78rem;color:var(--ink2)}
+.yes{color:#166534;font-weight:800}
+.no{color:#b91c1c;font-weight:800}
+.hint{font-size:.78rem;color:var(--muted);margin-top:.6rem}
+.ad-slot{display:none}.ad-slot.on{display:block;width:100%;max-width:420px;overflow:hidden;margin:14px auto;min-height:60px;text-align:center}
+@media(max-width:700px){.grid,.grid3{grid-template-columns:1fr}.rsvp-row{grid-template-columns:1fr 110px 70px 36px}#invite h2{font-size:1.32rem}}
+@media print{
+  body{background:#fff}
+  header.top,.ad-slot,.card.setup,.card.rsvp,.actions,.hint,footer{display:none!important}
+  main{padding:0;max-width:none}
+  .card{border:0;padding:0;margin:0}
+  #invite{border:1px solid #ccc;border-radius:0;min-height:90vh;display:flex;flex-direction:column;justify-content:center}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><i>&#9993;</i> دعوة مناسبة</div></header>
+<div class="ad-slot" data-slot="top"></div>
+<main>
+
+  <div class="card setup">
+    <h1 data-cms="title">دعوة المناسبة جاهزة في دقيقة</h1>
+    <p class="sub" data-cms="subtitle">اكتب التفاصيل، اختار الشكل، وابعت الدعوة على واتساب أو اطبعها. وتابع مين قال جاي ومين اعتذر.</p>
+    <div class="grid">
+      <label class="f"><span>نوع المناسبة</span>
+        <select id="kind">
+          <option value="فرح">فرح</option>
+          <option value="خطوبة">خطوبة</option>
+          <option value="عيد ميلاد">عيد ميلاد</option>
+          <option value="تخرج">تخرج</option>
+          <option value="عزومة">عزومة</option>
+          <option value="مناسبة">مناسبة</option>
+        </select>
+      </label>
+      <label class="f"><span>عنوان الدعوة</span><input id="title" type="text" value="فرح محمد و سارة" maxlength="60"></label>
+    </div>
+    <div class="grid3" style="margin-top:.7rem">
+      <label class="f"><span>التاريخ</span><input id="date" type="date"></label>
+      <label class="f"><span>الوقت</span><input id="time" type="time" value="19:30"></label>
+      <label class="f"><span>المكان</span><input id="place" type="text" value="قاعة النيل" maxlength="40"></label>
+    </div>
+    <div class="grid" style="margin-top:.7rem">
+      <label class="f"><span>العنوان بالتفصيل</span><input id="addr" type="text" value="التجمع الخامس، القاهرة" maxlength="70"></label>
+      <label class="f"><span>ملاحظة (اختياري)</span><input id="note" type="text" value="الحضور بالدعوة فقط" maxlength="70"></label>
+    </div>
+    <div style="margin-top:.8rem">
+      <span style="display:block;font-size:.8rem;font-weight:700;margin-bottom:.35rem;color:var(--ink2)">شكل الدعوة</span>
+      <div class="themes" id="themes">
+        <button class="theme-chip" data-theme="gold" aria-pressed="true"><b style="background:#b8860b"></b>ذهبي</button>
+        <button class="theme-chip" data-theme="green" aria-pressed="false"><b style="background:#0f5132"></b>أخضر</button>
+        <button class="theme-chip" data-theme="rose" aria-pressed="false"><b style="background:#9d174d"></b>وردي</button>
+        <button class="theme-chip" data-theme="night" aria-pressed="false"><b style="background:#1e293b"></b>ليلي</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div id="invite" data-theme="gold">
+      <div class="orn">&#10047; &#10047; &#10047;</div>
+      <div class="kicker" id="iKicker">دعوة فرح</div>
+      <h2 id="iTitle">فرح محمد و سارة</h2>
+      <div class="rule"></div>
+      <div class="when" id="iWhen">الجمعة 18 ديسمبر 2026 · 07:30 م</div>
+      <div class="where" id="iPlace">قاعة النيل</div>
+      <div class="addr" id="iAddr">التجمع الخامس، القاهرة</div>
+      <div class="note hidden" id="iNote">الحضور بالدعوة فقط</div>
+      <div class="cd" id="iCd"><span id="cdNum">0</span><small id="cdTxt">يوم باقي</small></div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="wa" type="button">ابعت على واتساب</button>
+      <button class="btn ghost" id="copy" type="button">انسخ نص الدعوة</button>
+      <button class="btn ghost" id="print" type="button">اطبع الدعوة</button>
+    </div>
+    <p class="hint">نص الواتساب بيتفتح في تطبيق واتساب على جهازك، مفيش أي رسالة بتتبعت من السيرفر.</p>
+  </div>
+
+  <div class="ad-slot" data-slot="mid"></div>
+
+  <div class="card rsvp">
+    <h2 style="font-size:1.05rem;margin:.1rem 0 .5rem">مين جاي؟</h2>
+    <p class="sub">سجّل رد كل واحد من اللي بعتلهم الدعوة، والعدد بيتحسب لوحده. الردود بتتخزن على جهازك بس.</p>
+    <div class="rsvp-row">
+      <input id="gName" type="text" placeholder="اسم الضيف" maxlength="40">
+      <select id="gStatus"><option value="1">جاي</option><option value="0">مش جاي</option></select>
+      <input id="gCount" type="number" min="1" max="20" value="1" inputmode="numeric" title="عدد الأفراد">
+      <button id="gAdd" type="button" title="ضيف">+</button>
+    </div>
+    <div class="stat">
+      <div><b id="sYes">0</b><span>عدد الأفراد الجايين</span></div>
+      <div><b id="sNo">0</b><span>عدد الاعتذارات</span></div>
+      <div><b id="sInv">0</b><span>إجمالي المدعوين</span></div>
+    </div>
+    <table>
+      <thead><tr><th>الاسم</th><th>الحالة</th><th>العدد</th><th></th></tr></thead>
+      <tbody id="gRows"></tbody>
+    </table>
+    <p class="hint">اضغط على الاسم عشان تحذفه من القائمة.</p>
+  </div>
+
+  <div class="ad-slot" data-slot="bottom"></div>
+  <p class="hint" data-cms="note" style="text-align:center">كل حاجة بتتخزن في متصفحك، مفيش أسماء أو أرقام بتتبعت لأي سيرفر.</p>
+</main>
+
+<script>
+(function () {
+  var LS = 'vizora_invite_v1', LR = 'vizora_invite_rsvp_v1';
+  var $ = function (id) { return document.getElementById(id); };
+  var state = { kind: 'فرح', title: 'فرح محمد و سارة', date: '', time: '19:30', place: 'قاعة النيل', addr: 'التجمّع الخامس، القاهرة', note: 'الحضور بالدعوة فقط', theme: 'gold' };
+  var guests = [];
+
+  function todayPlus(days) {
+    var d = new Date(); d.setDate(d.getDate() + days);
+    var m = ('0' + (d.getMonth() + 1)).slice(-2), day = ('0' + d.getDate()).slice(-2);
+    return d.getFullYear() + '-' + m + '-' + day;
+  }
+  state.date = todayPlus(11);
+
+  function fmtDate(v) {
+    if (!v) return '';
+    var p = v.split('-');
+    var d = new Date(+p[0], +p[1] - 1, +p[2]);
+    try {
+      return new Intl.DateTimeFormat('ar-EG-u-nu-latn', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(d);
+    } catch (e) {
+      return d.getDate() + '/' + (d.getMonth() + 1) + '/' + d.getFullYear();
+    }
+  }
+  function fmtTime(v) {
+    if (!v) return '';
+    var p = v.split(':'), h = +p[0], mm = p[1];
+    var ap = h < 12 ? 'ص' : 'م';
+    var h12 = h % 12; if (h12 === 0) h12 = 12;
+    return ('0' + h12).slice(-2) + ':' + mm + ' ' + ap;
+  }
+  function daysLeft() {
+    if (!state.date) return null;
+    var p = state.date.split('-');
+    var ev = new Date(+p[0], +p[1] - 1, +p[2]);
+    if (state.time) { var t = state.time.split(':'); ev.setHours(+t[0], +t[1], 0, 0); }
+    var raw = (ev.getTime() - Date.now()) / 86400000;
+    return raw >= 0 ? Math.floor(raw) : -Math.ceil(-raw);
+  }
+
+  function render() {
+    $('iKicker').textContent = 'دعوة ' + state.kind;
+    $('iTitle').textContent = state.title || 'اسم المناسبة';
+    var when = [];
+    if (state.date) when.push(fmtDate(state.date));
+    if (state.time) when.push(fmtTime(state.time));
+    $('iWhen').textContent = when.join(' · ') || 'التاريخ لسه';
+    $('iPlace').textContent = state.place || '';
+    $('iAddr').textContent = state.addr || '';
+    var n = $('iNote');
+    if (state.note) { n.textContent = state.note; n.classList.remove('hidden'); } else { n.classList.add('hidden'); }
+    $('invite').setAttribute('data-theme', state.theme);
+    var d = daysLeft(), cd = $('iCd');
+    if (d === null) { cd.classList.add('hidden'); }
+    else if (d > 0) { cd.classList.remove('hidden', 'past'); $('cdNum').textContent = String(d); $('cdTxt').textContent = 'يوم باقي'; }
+    else if (d === 0) { cd.classList.remove('hidden', 'past'); $('cdNum').textContent = ''; $('cdTxt').textContent = 'النهاردة'; }
+    else { cd.classList.remove('hidden'); cd.classList.add('past'); $('cdNum').textContent = String(Math.abs(d)); $('cdTxt').textContent = 'يوم فات'; }
+    Array.prototype.forEach.call(document.querySelectorAll('.theme-chip'), function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-theme') === state.theme ? 'true' : 'false');
+    });
+    save();
+  }
+
+  function shareText() {
+    var lines = [];
+    lines.push('دعوة ' + state.kind);
+    lines.push(state.title || '');
+    var when = [];
+    if (state.date) when.push(fmtDate(state.date));
+    if (state.time) when.push(fmtTime(state.time));
+    if (when.length) lines.push(when.join(' · '));
+    if (state.place) lines.push('المكان: ' + state.place);
+    if (state.addr) lines.push(state.addr);
+    if (state.note) lines.push(state.note);
+    lines.push('');
+    lines.push('منتظرينك.');
+    return lines.filter(function (x) { return x !== null && x !== undefined; }).join('\n');
+  }
+
+  function save() {
+    try { localStorage.setItem(LS, JSON.stringify(state)); } catch (e) {}
+  }
+  function load() {
+    try {
+      var s = JSON.parse(localStorage.getItem(LS) || 'null');
+      if (s && typeof s === 'object') {
+        for (var k in state) if (typeof s[k] === 'string' && s[k]) state[k] = s[k];
+      }
+      var g = JSON.parse(localStorage.getItem(LR) || '[]');
+      if (Array.isArray(g)) guests = g.filter(function (x) { return x && typeof x.name === 'string'; });
+    } catch (e) {}
+  }
+  function saveGuests() { try { localStorage.setItem(LR, JSON.stringify(guests)); } catch (e) {} }
+
+  function renderGuests() {
+    var tb = $('gRows'); tb.innerHTML = '';
+    var yes = 0, no = 0;
+    guests.forEach(function (g, i) {
+      var tr = document.createElement('tr');
+      var td1 = document.createElement('td');
+      var a = document.createElement('a');
+      a.href = '#'; a.textContent = g.name; a.style.color = 'inherit';
+      a.onclick = function (ev) { ev.preventDefault(); guests.splice(i, 1); saveGuests(); renderGuests(); };
+      td1.appendChild(a);
+      var td2 = document.createElement('td');
+      td2.className = g.ok ? 'yes' : 'no';
+      td2.textContent = g.ok ? 'جاي' : 'مش جاي';
+      var td3 = document.createElement('td');
+      td3.textContent = String(g.ok ? g.n : 1);
+      var td4 = document.createElement('td');
+      tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3); tr.appendChild(td4);
+      tb.appendChild(tr);
+      if (g.ok) yes += g.n; else no += 1;
+    });
+    $('sYes').textContent = String(yes);
+    $('sNo').textContent = String(no);
+    $('sInv').textContent = String(guests.length);
+  }
+
+  // bind
+  ['kind', 'title', 'date', 'time', 'place', 'addr', 'note'].forEach(function (id) {
+    var el = $(id);
+    el.addEventListener('input', function () { state[id] = el.value; render(); });
+    el.addEventListener('change', function () { state[id] = el.value; render(); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.theme-chip'), function (b) {
+    b.addEventListener('click', function () { state.theme = b.getAttribute('data-theme'); render(); });
+  });
+  $('wa').addEventListener('click', function () {
+    var url = 'https://wa.me/?text=' + encodeURIComponent(shareText());
+    window.open(url, '_blank', 'noopener');
+  });
+  $('copy').addEventListener('click', function () {
+    var t = shareText();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(function () { $('copy').textContent = 'اتنسخ'; setTimeout(function () { $('copy').textContent = 'انسخ نص الدعوة'; }, 1600); });
+    } else {
+      var ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      $('copy').textContent = 'اتنسخ'; setTimeout(function () { $('copy').textContent = 'انسخ نص الدعوة'; }, 1600);
+    }
+  });
+  $('print').addEventListener('click', function () { window.print(); });
+  $('gAdd').addEventListener('click', function () {
+    var name = $('gName').value.trim();
+    if (!name) { $('gName').focus(); return; }
+    var ok = $('gStatus').value === '1';
+    var n = Math.max(1, Math.min(20, parseInt($('gCount').value, 10) || 1));
+    guests.push({ name: name, ok: ok, n: ok ? n : 1 });
+    $('gName').value = ''; $('gCount').value = '1';
+    saveGuests(); renderGuests();
+  });
+  $('gName').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); $('gAdd').click(); } });
+
+  load();
+  $('kind').value = state.kind; $('title').value = state.title; $('date').value = state.date;
+  $('time').value = state.time; $('place').value = state.place; $('addr').value = state.addr; $('note').value = state.note;
+  render(); renderGuests();
+  window.onSite = function () { render(); };
+})();
+</script>
+<script src="ads.config.js"></script><script src="ads.js"></script><script src="cms.js"></script>
+</body>
+</html>
